@@ -146,7 +146,6 @@ export async function POST(req: Request) {
           strict: true,
           schema: jsonSchemaForAuditOutput()
         },
-        verbosity: "low"
       }
     });
 
