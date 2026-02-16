@@ -14,13 +14,20 @@ export function buildAuditPrompt(input: {
     };
   }>;
 }) {
-  const brandsBlock = input.brands.map(b => {
-    const website = b.websiteText ? `Website text excerpt:
+  const brandsBlock = input.brands
+    .map((b) => {
+      const website = b.websiteText
+        ? `Website text excerpt:
 ${b.websiteText}
-` : "(No website text included)
-";
-    const socials = b.socialLinks.length ? b.socialLinks.map(s => `- ${s}`).join("\n") : "(No social links included)";
-    return `=== BRAND: ${b.name} ===
+`
+        : `(No website text included)
+`;
+
+      const socials = b.socialLinks.length
+        ? b.socialLinks.map((s) => `- ${s}`).join("\n")
+        : "(No social links included)";
+
+      return `=== BRAND: ${b.name} ===
 Role: ${b.role}
 Peer tag: ${b.tag}
 
@@ -35,7 +42,8 @@ ${website}
 Social links:
 ${socials}
 `;
-  }).join("\n\n");
+    })
+    .join("\n\n");
 
   return `You are a senior B2B brand strategist. Your job is to analyze category homogeneity and norms across a set of brands, then compare the CLIENT brand to those norms.
 
